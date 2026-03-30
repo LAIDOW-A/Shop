@@ -50,34 +50,38 @@ if ($orderId > 0) {
 
         <!-- Order Progress -->
         <div class="mb-12">
+            <?php
+            $statusList = ['pending', 'processing', 'shipped', 'delivered'];
+            $currentStatus = $orderDetails['status'] ?? 'pending';
+            $currentIndex = array_search($currentStatus, $statusList);
+            if ($currentIndex === false) $currentIndex = 0;
+
+            $steps = [
+                ['label' => 'Confirmed', 'icon' => '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>'],
+                ['label' => 'Processing', 'icon' => '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"/>'],
+                ['label' => 'Shipped', 'icon' => '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 8h14M5 8a2 2 0 110-4h14a2 2 0 110 4M5 8v10a2 2 0 002 2h10a2 2 0 002-2V8"/>'],
+                ['label' => 'Delivered', 'icon' => '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/>']
+            ];
+            ?>
             <div class="flex items-center justify-center gap-0 max-w-md mx-auto">
-                <div class="flex flex-col items-center gap-2">
-                    <div class="w-10 h-10 rounded-full bg-gradient-to-br from-gold-400 to-gold-600 flex items-center justify-center shadow-lg shadow-gold-400/30">
-                        <svg class="w-5 h-5 text-navy-900" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
+                <?php foreach ($steps as $index => $step): ?>
+                    <?php 
+                        $isCompleted = $index <= $currentIndex; 
+                        $isCurrent = $index == $currentIndex;
+                    ?>
+                    
+                    <div class="flex flex-col items-center gap-2">
+                        <div class="w-10 h-10 rounded-full <?= $isCompleted ? 'bg-gradient-to-br from-gold-400 to-gold-600 shadow-lg shadow-gold-400/30' : 'bg-gray-200 dark:bg-white/10' ?> flex items-center justify-center transition-all duration-500">
+                            <svg class="w-5 h-5 <?= $isCompleted ? 'text-navy-900' : 'text-gray-400' ?>" fill="none" stroke="currentColor" viewBox="0 0 24 24"><?= $step['icon'] ?></svg>
+                        </div>
+                        <span class="text-xs font-medium <?= $isCurrent ? 'text-gold-600 dark:text-gold-400 scale-105 font-bold' : ($isCompleted ? 'text-gray-700 dark:text-gray-300' : 'text-gray-400 dark:text-gray-500') ?> transition-all"><?= $step['label'] ?></span>
                     </div>
-                    <span class="text-xs font-medium text-gold-600 dark:text-gold-400">Confirmed</span>
-                </div>
-                <div class="w-16 h-0.5 bg-gray-200 dark:bg-white/10 -mt-5"></div>
-                <div class="flex flex-col items-center gap-2">
-                    <div class="w-10 h-10 rounded-full bg-gray-200 dark:bg-white/10 flex items-center justify-center">
-                        <svg class="w-5 h-5 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"/></svg>
-                    </div>
-                    <span class="text-xs font-medium text-gray-400">Processing</span>
-                </div>
-                <div class="w-16 h-0.5 bg-gray-200 dark:bg-white/10 -mt-5"></div>
-                <div class="flex flex-col items-center gap-2">
-                    <div class="w-10 h-10 rounded-full bg-gray-200 dark:bg-white/10 flex items-center justify-center">
-                        <svg class="w-5 h-5 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 8h14M5 8a2 2 0 110-4h14a2 2 0 110 4M5 8v10a2 2 0 002 2h10a2 2 0 002-2V8"/></svg>
-                    </div>
-                    <span class="text-xs font-medium text-gray-400">Shipped</span>
-                </div>
-                <div class="w-16 h-0.5 bg-gray-200 dark:bg-white/10 -mt-5"></div>
-                <div class="flex flex-col items-center gap-2">
-                    <div class="w-10 h-10 rounded-full bg-gray-200 dark:bg-white/10 flex items-center justify-center">
-                        <svg class="w-5 h-5 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/></svg>
-                    </div>
-                    <span class="text-xs font-medium text-gray-400">Delivered</span>
-                </div>
+
+                    <?php if ($index < count($steps) - 1): ?>
+                        <?php $lineCompleted = $index < $currentIndex; ?>
+                        <div class="h-0.5 flex-1 w-12 sm:w-16 <?= $lineCompleted ? 'bg-gold-400' : 'bg-gray-200 dark:bg-white/10' ?> -mt-5 transition-all duration-500"></div>
+                    <?php endif; ?>
+                <?php endforeach; ?>
             </div>
         </div>
 

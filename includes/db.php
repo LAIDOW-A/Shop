@@ -1,9 +1,5 @@
 <?php
 // Database Configuration
-//define('DB_HOST', 'sql110.infinityfree.com');
-//define('DB_NAME', 'if0_41494063_shop');
-//define('DB_USER', 'if0_41494063');
-//define('DB_PASS', '7mSVYtf7acwr0Ibs');
 define('DB_HOST', 'localhost');
 define('DB_NAME', 'ecommerce_store');
 define('DB_USER', 'root');
@@ -20,6 +16,8 @@ try {
             PDO::ATTR_EMULATE_PREPARES => false,
         ]
     );
+    // Force UTF-8 encoding
+    $pdo->exec("SET NAMES utf8mb4");
 } catch (PDOException $e) {
     die("Database connection failed: " . $e->getMessage());
 }

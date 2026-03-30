@@ -5,6 +5,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>AURA Store — Premium Electronics</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='25' fill='%23f5c518'/><text x='50' y='54' font-family='Arial, sans-serif' font-weight='bold' font-size='70' fill='%23060e2a' dominant-baseline='middle' text-anchor='middle'>A</text></svg>">
     <meta name="description" content="AURA Store — Your destination for premium electronics. Shop the latest smartphones, laptops, headphones, and more with exclusive deals.">
 
     <!-- Google Fonts -->
@@ -129,6 +130,10 @@
                         <a href="index.php#products" class="nav-link px-4 py-2 rounded-xl text-sm font-medium text-gray-700 dark:text-gray-300 hover:text-navy-700 dark:hover:text-white hover:bg-white/50 dark:hover:bg-white/10 transition-all duration-300">Products</a>
                         <a href="index.php#categories" class="nav-link px-4 py-2 rounded-xl text-sm font-medium text-gray-700 dark:text-gray-300 hover:text-navy-700 dark:hover:text-white hover:bg-white/50 dark:hover:bg-white/10 transition-all duration-300">Categories</a>
                         <a href="index.php#deals" class="nav-link px-4 py-2 rounded-xl text-sm font-medium text-gray-700 dark:text-gray-300 hover:text-navy-700 dark:hover:text-white hover:bg-white/50 dark:hover:bg-white/10 transition-all duration-300">Deals</a>
+                        <a href="admin/login.php" class="nav-link px-4 py-2 rounded-xl text-sm font-medium text-gold-600 dark:text-gold-400 hover:text-gold-700 dark:hover:text-gold-300 hover:bg-gold-50 dark:hover:bg-gold-900/20 transition-all duration-300 flex items-center gap-1">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/></svg>
+                            Admin
+                        </a>
                     </div>
 
                     <!-- Right Side: Search + Dark Mode + Cart -->
@@ -183,6 +188,10 @@
                 <a href="index.php#products" class="block px-4 py-3 rounded-xl text-sm font-medium text-gray-700 dark:text-gray-300 hover:bg-white/50 dark:hover:bg-white/10 transition-all">Products</a>
                 <a href="index.php#categories" class="block px-4 py-3 rounded-xl text-sm font-medium text-gray-700 dark:text-gray-300 hover:bg-white/50 dark:hover:bg-white/10 transition-all">Categories</a>
                 <a href="index.php#deals" class="block px-4 py-3 rounded-xl text-sm font-medium text-gray-700 dark:text-gray-300 hover:bg-white/50 dark:hover:bg-white/10 transition-all">Deals</a>
+                <a href="admin/login.php" class="block px-4 py-3 rounded-xl text-sm font-bold text-gold-600 dark:text-gold-400 hover:bg-gold-50 dark:hover:bg-gold-900/20 transition-all flex items-center gap-2">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/></svg>
+                    Admin Portal
+                </a>
             </div>
         </div>
     </nav>

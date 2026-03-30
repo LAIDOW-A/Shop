@@ -118,17 +118,7 @@ $dealProducts = array_filter($products, fn($p) => $p['old_price'] !== null);
 <!-- ============================================ -->
 <!-- CATEGORIES -->
 <!-- ============================================ -->
-<?php
-// Fallback emoji mapping to fix encoding issues with database-stored emojis
-$categoryIcons = [
-    'Smartphones' => '📱',
-    'Laptops' => '💻',
-    'Headphones' => '🎧',
-    'Smartwatches' => '⌚',
-    'Tablets' => '📟',
-    'Accessories' => '🎒',
-];
-?>
+
 <section id="categories" class="py-20">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="text-center mb-14 scroll-animate">
@@ -138,9 +128,8 @@ $categoryIcons = [
 
         <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-4">
             <?php foreach ($categories as $i => $cat): ?>
-            <?php $icon = $categoryIcons[$cat['name']] ?? '📦'; ?>
             <a href="index.php?category=<?= $cat['id'] ?>#products" class="category-card group p-6 rounded-3xl bg-white dark:bg-white/5 border border-gray-100 dark:border-white/5 text-center hover:shadow-xl hover:shadow-gold-400/10 dark:hover:shadow-gold-400/5 scroll-animate delay-<?= min($i * 100, 500) ?>">
-                <div class="category-icon text-4xl mb-4 inline-block"><?= $icon ?></div>
+                <div class="category-icon text-4xl mb-4 inline-block"><?= htmlspecialchars($cat['icon']) ?: '📦' ?></div>
                 <h3 class="font-display font-bold text-sm text-navy-900 dark:text-white group-hover:text-gold-600 dark:group-hover:text-gold-400 transition-colors"><?= htmlspecialchars($cat['name']) ?></h3>
             </a>
             <?php endforeach; ?>
@@ -165,7 +154,7 @@ $categoryIcons = [
             </button>
             <?php foreach ($categories as $cat): ?>
             <button onclick="filterProducts(<?= $cat['id'] ?>, this)" class="filter-btn px-5 py-2.5 rounded-2xl text-sm font-semibold transition-all duration-300 border border-gray-200 dark:border-white/10 bg-white/60 dark:bg-white/5 text-gray-700 dark:text-gray-300 hover:border-gold-400/50">
-                <?= ($categoryIcons[$cat['name']] ?? '📦') ?> <?= htmlspecialchars($cat['name']) ?>
+                <?= htmlspecialchars($cat['icon']) ?: '📦' ?> <?= htmlspecialchars($cat['name']) ?>
             </button>
             <?php endforeach; ?>
         </div>
